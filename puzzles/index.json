@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-02T16:23:04Z",
+  "generated_at": "2026-12-02T16:25:07Z",
   "puzzles": [
     {
       "id": "mini-2026-12-02",
@@ -5761,6 +5761,16 @@
       "author": "David J. Kahn / Will Shortz",
       "width": 15,
       "height": 15
+    },
+    {
+      "id": "2016-11-10",
+      "file": "puzzles/2016-11-10.puz",
+      "type": "daily",
+      "date": "2016-11-10",
+      "title": "NY Times, Thursday, November 10, 2016",
+      "author": "Jeff Chen, Jonathan M. Kaye / Will Shortz",
+      "width": 15,
+      "height": 16
     },
     {
       "id": "2016-11-09",
