@@ -1,7 +1,887 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-04T02:49:07Z",
+  "generated_at": "2026-12-02T16:23:04Z",
   "puzzles": [
+    {
+      "id": "mini-2026-12-02",
+      "file": "puzzles/mini-2026-12-02.puz",
+      "type": "mini",
+      "date": "2026-12-02",
+      "title": "NY Times, Wednesday, December 2, 2026",
+      "author": "Joel Fagliano",
+      "width": 6,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-12-02",
+      "file": "puzzles/midi-2026-12-02.puz",
+      "type": "midi",
+      "date": "2026-12-02",
+      "title": "NY Times, Wednesday, December 2, 2026 LETTER OPENERS",
+      "author": "Adam Aaronson / Ian Livengood",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "2026-12-02",
+      "file": "puzzles/2026-12-02.puz",
+      "type": "daily",
+      "date": "2026-12-02",
+      "title": "NY Times, Wednesday, December 2, 2026",
+      "author": "Vasu Seralathan / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-12-01",
+      "file": "puzzles/mini-2026-12-01.puz",
+      "type": "mini",
+      "date": "2026-12-01",
+      "title": "NY Times, Tuesday, December 1, 2026",
+      "author": "Sam Ezersky / Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-12-01",
+      "file": "puzzles/midi-2026-12-01.puz",
+      "type": "midi",
+      "date": "2026-12-01",
+      "title": "NY Times, Tuesday, December 1, 2026 VISUAL EFFECTS",
+      "author": "Ian Livengood",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "bonus-2026-12-01",
+      "file": "puzzles/bonus-2026-12-01.puz",
+      "type": "bonus",
+      "date": "2026-12-01",
+      "title": "NY Times, Tuesday, December 1, 2026 SURVIVORS READY?",
+      "author": "Nate Cardin / Christina Iverson",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "2026-12-01",
+      "file": "puzzles/2026-12-01.puz",
+      "type": "daily",
+      "date": "2026-12-01",
+      "title": "NY Times, Tuesday, December 1, 2026",
+      "author": "Stephan Prock and Jeff Chen / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-30",
+      "file": "puzzles/mini-2026-11-30.puz",
+      "type": "mini",
+      "date": "2026-11-30",
+      "title": "NY Times, Monday, November 30, 2026",
+      "author": "Christina Iverson / Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-30",
+      "file": "puzzles/midi-2026-11-30.puz",
+      "type": "midi",
+      "date": "2026-11-30",
+      "title": "NY Times, Monday, November 30, 2026 UP THE LADDER",
+      "author": "Kareem Ayas / Ian Livengood",
+      "width": 11,
+      "height": 11
+    },
+    {
+      "id": "2026-11-30",
+      "file": "puzzles/2026-11-30.puz",
+      "type": "daily",
+      "date": "2026-11-30",
+      "title": "NY Times, Monday, November 30, 2026",
+      "author": "Danny Reichert / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-29",
+      "file": "puzzles/mini-2026-11-29.puz",
+      "type": "mini",
+      "date": "2026-11-29",
+      "title": "NY Times, Sunday, November 29, 2026",
+      "author": "Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-29",
+      "file": "puzzles/midi-2026-11-29.puz",
+      "type": "midi",
+      "date": "2026-11-29",
+      "title": "NY Times, Sunday, November 29, 2026 PACK IT IN",
+      "author": "Sam Ezersky / Ian Livengood",
+      "width": 11,
+      "height": 11
+    },
+    {
+      "id": "2026-11-29",
+      "file": "puzzles/2026-11-29.puz",
+      "type": "daily",
+      "date": "2026-11-29",
+      "title": "NY Times, Sunday, November 29, 2026 APPROACHING THE GREEN",
+      "author": "Derrick Niederman / Will Shortz",
+      "width": 21,
+      "height": 21
+    },
+    {
+      "id": "mini-2026-11-28",
+      "file": "puzzles/mini-2026-11-28.puz",
+      "type": "mini",
+      "date": "2026-11-28",
+      "title": "NY Times, Saturday, November 28, 2026",
+      "author": "Ian Livengood / Joel Fagliano",
+      "width": 7,
+      "height": 7
+    },
+    {
+      "id": "midi-2026-11-28",
+      "file": "puzzles/midi-2026-11-28.puz",
+      "type": "midi",
+      "date": "2026-11-28",
+      "title": "NY Times, Saturday, November 28, 2026 BABY TALK",
+      "author": "Alina Abidi / Ian Livengood",
+      "width": 10,
+      "height": 10
+    },
+    {
+      "id": "2026-11-28",
+      "file": "puzzles/2026-11-28.puz",
+      "type": "daily",
+      "date": "2026-11-28",
+      "title": "NY Times, Saturday, November 28, 2026",
+      "author": "John Guzzetta / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-27",
+      "file": "puzzles/mini-2026-11-27.puz",
+      "type": "mini",
+      "date": "2026-11-27",
+      "title": "NY Times, Friday, November 27, 2026",
+      "author": "Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-27",
+      "file": "puzzles/midi-2026-11-27.puz",
+      "type": "midi",
+      "date": "2026-11-27",
+      "title": "NY Times, Friday, November 27, 2026 SECOND HELPINGS",
+      "author": "Ian Livengood",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "2026-11-27",
+      "file": "puzzles/2026-11-27.puz",
+      "type": "daily",
+      "date": "2026-11-27",
+      "title": "NY Times, Friday, November 27, 2026",
+      "author": "Rafael Musa / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-26",
+      "file": "puzzles/mini-2026-11-26.puz",
+      "type": "mini",
+      "date": "2026-11-26",
+      "title": "NY Times, Thursday, November 26, 2026",
+      "author": "Tracy Bennett / Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-26",
+      "file": "puzzles/midi-2026-11-26.puz",
+      "type": "midi",
+      "date": "2026-11-26",
+      "title": "NY Times, Thursday, November 26, 2026 TALKIN' TURKEY",
+      "author": "Ian Livengood",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "2026-11-26",
+      "file": "puzzles/2026-11-26.puz",
+      "type": "daily",
+      "date": "2026-11-26",
+      "title": "NY Times, Thursday, November 26, 2026",
+      "author": "Sam Koperwas and Jeff Chen / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-25",
+      "file": "puzzles/mini-2026-11-25.puz",
+      "type": "mini",
+      "date": "2026-11-25",
+      "title": "NY Times, Wednesday, November 25, 2026",
+      "author": "Sam Ezersky / Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-25",
+      "file": "puzzles/midi-2026-11-25.puz",
+      "type": "midi",
+      "date": "2026-11-25",
+      "title": "NY Times, Wednesday, November 25, 2026 SHORT-TERM GROWTH",
+      "author": "Aidan Deshong / Ian Livengood",
+      "width": 10,
+      "height": 9
+    },
+    {
+      "id": "2026-11-25",
+      "file": "puzzles/2026-11-25.puz",
+      "type": "daily",
+      "date": "2026-11-25",
+      "title": "NY Times, Wednesday, November 25, 2026",
+      "author": "Peter Gordon / Will Shortz",
+      "width": 16,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-24",
+      "file": "puzzles/mini-2026-11-24.puz",
+      "type": "mini",
+      "date": "2026-11-24",
+      "title": "NY Times, Tuesday, November 24, 2026",
+      "author": "Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-24",
+      "file": "puzzles/midi-2026-11-24.puz",
+      "type": "midi",
+      "date": "2026-11-24",
+      "title": "NY Times, Tuesday, November 24, 2026 GATEWAY TO THE WEST",
+      "author": "Rena Cohen / Ian Livengood",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "2026-11-24",
+      "file": "puzzles/2026-11-24.puz",
+      "type": "daily",
+      "date": "2026-11-24",
+      "title": "NY Times, Tuesday, November 24, 2026",
+      "author": "Karen Lurie and Peter Gwinn / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-23",
+      "file": "puzzles/mini-2026-11-23.puz",
+      "type": "mini",
+      "date": "2026-11-23",
+      "title": "NY Times, Monday, November 23, 2026",
+      "author": "Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-23",
+      "file": "puzzles/midi-2026-11-23.puz",
+      "type": "midi",
+      "date": "2026-11-23",
+      "title": "NY Times, Monday, November 23, 2026 THE DESCENT OF MAN",
+      "author": "Natan Last / Ian Livengood",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "2026-11-23",
+      "file": "puzzles/2026-11-23.puz",
+      "type": "daily",
+      "date": "2026-11-23",
+      "title": "NY Times, Monday, November 23, 2026",
+      "author": "Dena Verkuil / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-22",
+      "file": "puzzles/mini-2026-11-22.puz",
+      "type": "mini",
+      "date": "2026-11-22",
+      "title": "NY Times, Sunday, November 22, 2026",
+      "author": "Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-22",
+      "file": "puzzles/midi-2026-11-22.puz",
+      "type": "midi",
+      "date": "2026-11-22",
+      "title": "NY Times, Sunday, November 22, 2026 METAL DETECTOR",
+      "author": "Adrianne Baik / Ian Livengood",
+      "width": 10,
+      "height": 9
+    },
+    {
+      "id": "2026-11-22",
+      "file": "puzzles/2026-11-22.puz",
+      "type": "daily",
+      "date": "2026-11-22",
+      "title": "NY Times, Sunday, November 22, 2026 ON THE FRITZ",
+      "author": "Curran Eggertson / Will Shortz",
+      "width": 21,
+      "height": 21
+    },
+    {
+      "id": "mini-2026-11-21",
+      "file": "puzzles/mini-2026-11-21.puz",
+      "type": "mini",
+      "date": "2026-11-21",
+      "title": "NY Times, Saturday, November 21, 2026",
+      "author": "Sam Ezersky / Joel Fagliano",
+      "width": 7,
+      "height": 7
+    },
+    {
+      "id": "midi-2026-11-21",
+      "file": "puzzles/midi-2026-11-21.puz",
+      "type": "midi",
+      "date": "2026-11-21",
+      "title": "NY Times, Saturday, November 21, 2026 RACE DAY",
+      "author": "Ian Livengood",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "2026-11-21",
+      "file": "puzzles/2026-11-21.puz",
+      "type": "daily",
+      "date": "2026-11-21",
+      "title": "NY Times, Saturday, November 21, 2026",
+      "author": "Zhou Zhang / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-20",
+      "file": "puzzles/mini-2026-11-20.puz",
+      "type": "mini",
+      "date": "2026-11-20",
+      "title": "NY Times, Friday, November 20, 2026",
+      "author": "Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-20",
+      "file": "puzzles/midi-2026-11-20.puz",
+      "type": "midi",
+      "date": "2026-11-20",
+      "title": "NY Times, Friday, November 20, 2026 NOW IN COLOR",
+      "author": "Nguhi Ross and Erik Agard / Ian Livengood",
+      "width": 10,
+      "height": 10
+    },
+    {
+      "id": "2026-11-20",
+      "file": "puzzles/2026-11-20.puz",
+      "type": "daily",
+      "date": "2026-11-20",
+      "title": "NY Times, Friday, November 20, 2026",
+      "author": "Gia Bosko / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-19",
+      "file": "puzzles/mini-2026-11-19.puz",
+      "type": "mini",
+      "date": "2026-11-19",
+      "title": "NY Times, Thursday, November 19, 2026",
+      "author": "Sam Ezersky / Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-19",
+      "file": "puzzles/midi-2026-11-19.puz",
+      "type": "midi",
+      "date": "2026-11-19",
+      "title": "NY Times, Thursday, November 19, 2026 OUT OF THIN AIR",
+      "author": "Victor Schmitt / Ian Livengood",
+      "width": 9,
+      "height": 10
+    },
+    {
+      "id": "2026-11-19",
+      "file": "puzzles/2026-11-19.puz",
+      "type": "daily",
+      "date": "2026-11-19",
+      "title": "NY Times, Thursday, November 19, 2026",
+      "author": "James Mattina / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-18",
+      "file": "puzzles/mini-2026-11-18.puz",
+      "type": "mini",
+      "date": "2026-11-18",
+      "title": "NY Times, Wednesday, November 18, 2026",
+      "author": "Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-18",
+      "file": "puzzles/midi-2026-11-18.puz",
+      "type": "midi",
+      "date": "2026-11-18",
+      "title": "NY Times, Wednesday, November 18, 2026 TEMPS ARE DROPPING",
+      "author": "Ian Livengood",
+      "width": 9,
+      "height": 10
+    },
+    {
+      "id": "2026-11-18",
+      "file": "puzzles/2026-11-18.puz",
+      "type": "daily",
+      "date": "2026-11-18",
+      "title": "NY Times, Wednesday, November 18, 2026",
+      "author": "Doug Peterson / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-17",
+      "file": "puzzles/mini-2026-11-17.puz",
+      "type": "mini",
+      "date": "2026-11-17",
+      "title": "NY Times, Tuesday, November 17, 2026",
+      "author": "Ian Livengood / Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-17",
+      "file": "puzzles/midi-2026-11-17.puz",
+      "type": "midi",
+      "date": "2026-11-17",
+      "title": "NY Times, Tuesday, November 17, 2026 FINISH FIRST",
+      "author": "Avery Gee Katz and Aaron Gee / Ian Livengood",
+      "width": 9,
+      "height": 10
+    },
+    {
+      "id": "2026-11-17",
+      "file": "puzzles/2026-11-17.puz",
+      "type": "daily",
+      "date": "2026-11-17",
+      "title": "NY Times, Tuesday, November 17, 2026",
+      "author": "Jeffrey Martinovic and Tarun Krishnamurthy / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-16",
+      "file": "puzzles/mini-2026-11-16.puz",
+      "type": "mini",
+      "date": "2026-11-16",
+      "title": "NY Times, Monday, November 16, 2026",
+      "author": "Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-16",
+      "file": "puzzles/midi-2026-11-16.puz",
+      "type": "midi",
+      "date": "2026-11-16",
+      "title": "Times, Monday, November 16, 2026 CATTY CORNER",
+      "author": "Shannon Rapp / Ian Livengood",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "2026-11-16",
+      "file": "puzzles/2026-11-16.puz",
+      "type": "daily",
+      "date": "2026-11-16",
+      "title": "NY Times, Monday, November 16, 2026",
+      "author": "Josef Sipkins / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-15",
+      "file": "puzzles/mini-2026-11-15.puz",
+      "type": "mini",
+      "date": "2026-11-15",
+      "title": "NY Times, Sunday, November 15, 2026",
+      "author": "Sam Ezersky / Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-15",
+      "file": "puzzles/midi-2026-11-15.puz",
+      "type": "midi",
+      "date": "2026-11-15",
+      "title": "NY Times, Sunday, November 15, 2026 KEEP IT SIMPLE",
+      "author": "Jeffrey Martinovic / Ian Livengood",
+      "width": 11,
+      "height": 11
+    },
+    {
+      "id": "2026-11-15",
+      "file": "puzzles/2026-11-15.puz",
+      "type": "daily",
+      "date": "2026-11-15",
+      "title": "NY Times, Sunday, November 15, 2026 SIDE TRACKS",
+      "author": "Sala Wanetick and Emily Biegas / Will Shortz",
+      "width": 21,
+      "height": 21
+    },
+    {
+      "id": "mini-2026-11-14",
+      "file": "puzzles/mini-2026-11-14.puz",
+      "type": "mini",
+      "date": "2026-11-14",
+      "title": "NY Times, Saturday, November 14, 2026",
+      "author": "Ian Livengood / Joel Fagliano",
+      "width": 8,
+      "height": 8
+    },
+    {
+      "id": "midi-2026-11-14",
+      "file": "puzzles/midi-2026-11-14.puz",
+      "type": "midi",
+      "date": "2026-11-14",
+      "title": "NY Times, Saturday, November 14, 2026 WINE SELECTIONS",
+      "author": "Jeremy Newton / Ian Livengood",
+      "width": 11,
+      "height": 9
+    },
+    {
+      "id": "2026-11-14",
+      "file": "puzzles/2026-11-14.puz",
+      "type": "daily",
+      "date": "2026-11-14",
+      "title": "NY Times, Saturday, November 14, 2026",
+      "author": "Byron Walden / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-13",
+      "file": "puzzles/mini-2026-11-13.puz",
+      "type": "mini",
+      "date": "2026-11-13",
+      "title": "NY Times, Friday, November 13, 2026",
+      "author": "Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-13",
+      "file": "puzzles/midi-2026-11-13.puz",
+      "type": "midi",
+      "date": "2026-11-13",
+      "title": "NY Times, Friday, November 13, 2026 DINNER AND A SHOW",
+      "author": "Ian Livengood",
+      "width": 11,
+      "height": 11
+    },
+    {
+      "id": "2026-11-13",
+      "file": "puzzles/2026-11-13.puz",
+      "type": "daily",
+      "date": "2026-11-13",
+      "title": "NY Times, Friday, November 13, 2026",
+      "author": "Mike Graczyk / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-12",
+      "file": "puzzles/mini-2026-11-12.puz",
+      "type": "mini",
+      "date": "2026-11-12",
+      "title": "NY Times, Thursday, November 12, 2026",
+      "author": "Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-12",
+      "file": "puzzles/midi-2026-11-12.puz",
+      "type": "midi",
+      "date": "2026-11-12",
+      "title": "NY Times, Thursday, November 12, 2026 PUT ON A HAPPY FACE",
+      "author": "Zhou Zhang and Kevin Curry / Ian Livengood",
+      "width": 11,
+      "height": 11
+    },
+    {
+      "id": "2026-11-12",
+      "file": "puzzles/2026-11-12.puz",
+      "type": "daily",
+      "date": "2026-11-12",
+      "title": "NY Times, Thursday, November 12, 2026",
+      "author": "Jared Cappel / Will Shortz",
+      "width": 15,
+      "height": 17
+    },
+    {
+      "id": "mini-2026-11-11",
+      "file": "puzzles/mini-2026-11-11.puz",
+      "type": "mini",
+      "date": "2026-11-11",
+      "title": "NY Times, Wednesday, November 11, 2026",
+      "author": "Ian Livengood / Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-11",
+      "file": "puzzles/midi-2026-11-11.puz",
+      "type": "midi",
+      "date": "2026-11-11",
+      "title": "NY Times, Wednesday, November 11, 2026 INFORMED CONSUMER",
+      "author": "Nate Cardin / Ian Livengood",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "2026-11-11",
+      "file": "puzzles/2026-11-11.puz",
+      "type": "daily",
+      "date": "2026-11-11",
+      "title": "NY Times, Wednesday, November 11, 2026",
+      "author": "Damon Gulczynski / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-10",
+      "file": "puzzles/mini-2026-11-10.puz",
+      "type": "mini",
+      "date": "2026-11-10",
+      "title": "NY Times, Tuesday, November 10, 2026",
+      "author": "Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-10",
+      "file": "puzzles/midi-2026-11-10.puz",
+      "type": "midi",
+      "date": "2026-11-10",
+      "title": "NY Times, Tuesday, November 10, 2026 TRIPLE DOG DARE",
+      "author": "Paolo Pasco / Ian Livengood",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "2026-11-10",
+      "file": "puzzles/2026-11-10.puz",
+      "type": "daily",
+      "date": "2026-11-10",
+      "title": "NY Times, Tuesday, November 10, 2026",
+      "author": "Sam Koperwas and Jeff Chen / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-09",
+      "file": "puzzles/mini-2026-11-09.puz",
+      "type": "mini",
+      "date": "2026-11-09",
+      "title": "NY Times, Monday, November 9, 2026",
+      "author": "Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-09",
+      "file": "puzzles/midi-2026-11-09.puz",
+      "type": "midi",
+      "date": "2026-11-09",
+      "title": "NY Times, Monday, November 9, 2026 SUGGESTION BOXES",
+      "author": "Ian Livengood",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "2026-11-09",
+      "file": "puzzles/2026-11-09.puz",
+      "type": "daily",
+      "date": "2026-11-09",
+      "title": "NY Times, Monday, November 9, 2026",
+      "author": "Leslie Benson / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-08",
+      "file": "puzzles/mini-2026-11-08.puz",
+      "type": "mini",
+      "date": "2026-11-08",
+      "title": "NY Times, Sunday, November 8, 2026",
+      "author": "Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-08",
+      "file": "puzzles/midi-2026-11-08.puz",
+      "type": "midi",
+      "date": "2026-11-08",
+      "title": "NY Times, Sunday, November 8, 2026 DELHI-CATE SUBJECT",
+      "author": "Tarun Krishnamurthy / Ian Livengood",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "2026-11-08",
+      "file": "puzzles/2026-11-08.puz",
+      "type": "daily",
+      "date": "2026-11-08",
+      "title": "NY Times, Sunday, November 8, 2026 MIXED RESULTS",
+      "author": "Simeon Seigel / Will Shortz",
+      "width": 21,
+      "height": 21
+    },
+    {
+      "id": "mini-2026-11-07",
+      "file": "puzzles/mini-2026-11-07.puz",
+      "type": "mini",
+      "date": "2026-11-07",
+      "title": "NY Times, Saturday, November 7, 2026",
+      "author": "Joel Fagliano",
+      "width": 7,
+      "height": 7
+    },
+    {
+      "id": "midi-2026-11-07",
+      "file": "puzzles/midi-2026-11-07.puz",
+      "type": "midi",
+      "date": "2026-11-07",
+      "title": "NY Times, Saturday, November 7, 2026 LEAVE ME OUT OF IT",
+      "author": "John Kugelman / Ian Livengood",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "2026-11-07",
+      "file": "puzzles/2026-11-07.puz",
+      "type": "daily",
+      "date": "2026-11-07",
+      "title": "NY Times, Saturday, November 7, 2026",
+      "author": "Adrian Johnson / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-06",
+      "file": "puzzles/mini-2026-11-06.puz",
+      "type": "mini",
+      "date": "2026-11-06",
+      "title": "NY Times, Friday, November 6, 2026",
+      "author": "Joel Fagliano",
+      "width": 6,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-06",
+      "file": "puzzles/midi-2026-11-06.puz",
+      "type": "midi",
+      "date": "2026-11-06",
+      "title": "NY Times, Friday, November 6, 2026 MAZE RUNNER",
+      "author": "Ian Livengood",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "2026-11-06",
+      "file": "puzzles/2026-11-06.puz",
+      "type": "daily",
+      "date": "2026-11-06",
+      "title": "NY Times, Friday, November 6, 2026",
+      "author": "Aidan Deshong / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-05",
+      "file": "puzzles/mini-2026-11-05.puz",
+      "type": "mini",
+      "date": "2026-11-05",
+      "title": "NY Times, Thursday, November 5, 2026",
+      "author": "Tracy Bennett / Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-05",
+      "file": "puzzles/midi-2026-11-05.puz",
+      "type": "midi",
+      "date": "2026-11-05",
+      "title": "NY Times, Thursday, November 5, 2026 I A-M A-ME-RI-CA",
+      "author": "Evan Kalish / Ian Livengood",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "2026-11-05",
+      "file": "puzzles/2026-11-05.puz",
+      "type": "daily",
+      "date": "2026-11-05",
+      "title": "NY Times, Thursday, November 5, 2026",
+      "author": "David P. Williams / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "mini-2026-11-04",
+      "file": "puzzles/mini-2026-11-04.puz",
+      "type": "mini",
+      "date": "2026-11-04",
+      "title": "NY Times, Wednesday, November 4, 2026",
+      "author": "Christina Iverson / Joel Fagliano",
+      "width": 6,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-11-04",
+      "file": "puzzles/midi-2026-11-04.puz",
+      "type": "midi",
+      "date": "2026-11-04",
+      "title": "NY Times, Wednesday, November 4, 2026 SEIZE THE MOMENT",
+      "author": "Kareem Ayas / Ian Livengood",
+      "width": 11,
+      "height": 10
+    },
+    {
+      "id": "2026-11-04",
+      "file": "puzzles/2026-11-04.puz",
+      "type": "daily",
+      "date": "2026-11-04",
+      "title": "NY Times, Wednesday, November 4, 2026",
+      "author": "Peggy Sue Marlin / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
     {
       "id": "mini-2026-11-03",
       "file": "puzzles/mini-2026-11-03.puz",
@@ -4743,6 +5623,66 @@
       "height": 15
     },
     {
+      "id": "2017-11-30",
+      "file": "puzzles/2017-11-30.puz",
+      "type": "daily",
+      "date": "2017-11-30",
+      "title": "NY Times, Thursday, November 30, 2017",
+      "author": "Trenton Charlson / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "2017-11-29",
+      "file": "puzzles/2017-11-29.puz",
+      "type": "daily",
+      "date": "2017-11-29",
+      "title": "NY Times, Wednesday, November 29, 2017",
+      "author": "Erik Agard / Will Shortz",
+      "width": 16,
+      "height": 15
+    },
+    {
+      "id": "2017-11-22",
+      "file": "puzzles/2017-11-22.puz",
+      "type": "daily",
+      "date": "2017-11-22",
+      "title": "NY Times, Wednesday, November 22, 2017",
+      "author": "Timothy Polin / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "2017-11-16",
+      "file": "puzzles/2017-11-16.puz",
+      "type": "daily",
+      "date": "2017-11-16",
+      "title": "NY Times, Thursday, November 16, 2017",
+      "author": "Alex Eylar / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "2017-11-15",
+      "file": "puzzles/2017-11-15.puz",
+      "type": "daily",
+      "date": "2017-11-15",
+      "title": "NY Times, Wednesday, November 15, 2017",
+      "author": "Steven E. Atwood / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "2017-11-08",
+      "file": "puzzles/2017-11-08.puz",
+      "type": "daily",
+      "date": "2017-11-08",
+      "title": "NY Times, Wednesday, November 8, 2017",
+      "author": "Joel Fagliano, Sam Ezersky / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
       "id": "bonus-2016-12-01",
       "file": "puzzles/bonus-2016-12-01.puz",
       "type": "bonus",
@@ -5373,6 +6313,16 @@
       "height": 15
     },
     {
+      "id": "bonus-2011-05-01",
+      "file": "puzzles/bonus-2011-05-01.puz",
+      "type": "bonus",
+      "date": "2011-05-01",
+      "title": "NY Times, Sunday, May 1, 2011 WELCOME TO MAYBERRY",
+      "author": "Fred Piscop",
+      "width": 15,
+      "height": 15
+    },
+    {
       "id": "bonus-2011-01-01",
       "file": "puzzles/bonus-2011-01-01.puz",
       "type": "bonus",
@@ -5808,6 +6758,16 @@
       "type": "bonus",
       "date": "2001-07-01",
       "title": "NY Times, Sunday, July 1, 2001 FIREWORKS",
+      "author": "Fred Piscop",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "bonus-2001-05-01",
+      "file": "puzzles/bonus-2001-05-01.puz",
+      "type": "bonus",
+      "date": "2001-05-01",
+      "title": "NY Times, Tuesday, May 1, 2001 AROUND THE MAYPOLE",
       "author": "Fred Piscop",
       "width": 15,
       "height": 15
