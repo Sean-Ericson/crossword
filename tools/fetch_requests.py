@@ -19,6 +19,12 @@ Usage:
     --nytxw PATH   Path to the nytxw_puz checkout (default: ../nytxw_puz)
     --no-git       Download and update requests, but don't commit or push.
     --once         Alias for the default behaviour; kept for clarity.
+    --mirror DIR   Also copy in any puzzle that DIR (another checkout's
+                   puzzles/ folder) has and this one doesn't, then commit
+                   and push them. While this site stands in for the
+                   self-hosted one, that picks up its server's nightly
+                   downloads. When watching, it runs every --mirror-every
+                   seconds (default 600).
 
 Needs the `gh` CLI authenticated (it is what talks to the private repo).
 """
@@ -326,23 +332,48 @@ def main():
         help='keep running, polling every --interval seconds',
     )
     parser.add_argument('--interval', type=float, default=5.0)
+    parser.add_argument('--mirror', metavar='DIR')
+    parser.add_argument('--mirror-every', type=float, default=600.0)
     args = parser.parse_args()
 
     if not args.data_repo:
         sys.exit('No data repo configured - pass --data-repo owner/name')
+    if args.mirror and not os.path.isdir(args.mirror):
+        sys.exit(f'--mirror: no such folder {args.mirror}')
 
     resolve_tools(need_git=not args.no_git)
 
     if not args.watch:
-        return serve_once(args, quiet=False)
+        rc = serve_once(args, quiet=False)
+        if args.mirror:
+            mirror_once(args)
+        return rc
 
     print(
         f'Watching {args.data_repo} for puzzle requests '
         f'(every {args.interval:g}s). Ctrl+C to stop.'
     )
+    if args.mirror:
+        print(
+            f'Mirroring puzzles from {os.path.abspath(args.mirror)} '
+            f'(every {args.mirror_every:g}s).'
+        )
     last_heartbeat = 0.0
+    last_mirror = 0.0
     last_error, repeats = None, 0
     while True:
+        if args.mirror and time.time() - last_mirror >= args.mirror_every:
+            last_mirror = time.time()
+            try:
+                mirror_once(args)
+            except KeyboardInterrupt:
+                raise
+            except Exception as exc:  # noqa: BLE001 - retried next time round
+                print(
+                    f'mirror failed: {type(exc).__name__}: {exc}'[:200],
+                    file=sys.stderr,
+                    flush=True,
+                )
         try:
             serve_once(args, quiet=True)
             last_error, repeats = None, 0
@@ -517,20 +548,77 @@ def serve_once(args, quiet=False):
 
     # Then archive them properly, so they're served from the site from now on.
     if downloaded and not args.no_git:
-        try:
-            run(['git', 'pull', '--rebase', '--autostash'])
-        except subprocess.CalledProcessError:
-            print('WARNING: git pull failed - the push may be rejected')
-        run([sys.executable, os.path.join(HERE, 'build_index.py')])
-        run(['git', 'add', 'puzzles'])
         label = downloaded[0] if len(downloaded) == 1 else f'{len(downloaded)} puzzles'
-        run(['git', 'commit', '-m', f'Fetch on demand: {label}'])
-        run(['git', 'push'])
+        commit_puzzles(f'Fetch on demand: {label}')
 
     served = ', '.join(f'{s}={sum(1 for o in outcomes if o[3] == s)}' for s in
                        ('done', 'missing', 'error'))
     print(f'Served {len(outcomes)} request(s): {served}')
     return 0
+
+
+def commit_puzzles(message):
+    """Rebuild the index, then commit puzzles/ and push it."""
+    try:
+        run(['git', 'pull', '--rebase', '--autostash'])
+    except subprocess.CalledProcessError:
+        print('WARNING: git pull failed - the push may be rejected')
+    run([sys.executable, os.path.join(HERE, 'build_index.py')])
+    run(['git', 'add', 'puzzles'])
+    run(['git', 'commit', '-m', message])
+    run(['git', 'push'])
+
+
+def mirror_once(args):
+    """
+    Copy in the puzzles (and their clue images) that args.mirror has and
+    this archive lacks, then commit and push them. -> puzzles copied.
+    """
+    source = os.path.abspath(args.mirror)
+    settled = time.time() - 60  # leave files that may still be being written
+    copied, images = [], 0
+    for name in sorted(os.listdir(source)):
+        src = os.path.join(source, name)
+        if (
+            name.endswith('.puz')
+            and not os.path.exists(os.path.join(PUZZLES_DIR, name))
+            and os.path.getmtime(src) < settled
+        ):
+            shutil.copy2(src, PUZZLES_DIR)
+            copied.append(name)
+    source_images = os.path.join(source, 'images')
+    if os.path.isdir(source_images):
+        for name in sorted(os.listdir(source_images)):
+            src = os.path.join(source_images, name)
+            if os.path.isdir(src) and not os.path.exists(os.path.join(IMAGES_DIR, name)):
+                shutil.copytree(src, os.path.join(IMAGES_DIR, name))
+                images += 1
+
+    if copied or images:
+        print(
+            f'[{now_iso()}] mirrored {len(copied)} puzzle(s) and {images} '
+            f'image folder(s) from {source}',
+            flush=True,
+        )
+        if not args.no_git:
+            label = (
+                copied[0] if len(copied) == 1
+                else f'{len(copied)} puzzles' if copied
+                else 'clue images'
+            )
+            commit_puzzles(f'Mirror from the server: {label}')
+    elif not args.no_git:
+        # A push that failed (say the network was down) goes out next time.
+        # (Not through run(), which would log this check every few minutes.)
+        ahead = subprocess.run(
+            [TOOLS.get('git', 'git'), 'rev-list', '--count', '@{upstream}..HEAD'],
+            cwd=SITE,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+        if ahead not in ('', '0'):
+            run(['git', 'push'])
+    return len(copied)
 
 
 if __name__ == '__main__':

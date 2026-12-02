@@ -36,9 +36,14 @@ if not defined PY if exist "%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
 if not defined PY where /q py.exe && set "PY=py"
 if not defined PY set "PY=python"
 
+rem While this site stands in for the self-hosted one, copy in the puzzles
+rem its server downloads every night (its clone sits next to this one).
+set "MIRROR="
+if exist "%REPO%..\crossword\server\server.mjs" set MIRROR=--mirror "%REPO%..\crossword\puzzles"
+
 echo. >> "%LOG%"
 echo ===== watcher started %DATE% %TIME% ===== >> "%LOG%"
-"%PY%" -u "%REPO%tools\fetch_requests.py" --watch %* >> "%LOG%" 2>&1
+"%PY%" -u "%REPO%tools\fetch_requests.py" --watch %MIRROR% %* >> "%LOG%" 2>&1
 set "RC=%ERRORLEVEL%"
 echo ===== watcher exited (code %RC%) %DATE% %TIME% ===== >> "%LOG%"
 exit /b %RC%
