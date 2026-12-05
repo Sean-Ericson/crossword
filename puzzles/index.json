@@ -1,7 +1,37 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T07:33:45Z",
+  "generated_at": "2026-12-05T07:38:59Z",
   "puzzles": [
+    {
+      "id": "mini-2026-12-05",
+      "file": "puzzles/mini-2026-12-05.puz",
+      "type": "mini",
+      "date": "2026-12-05",
+      "title": "NY Times, Saturday, December 5, 2026",
+      "author": "Joel Fagliano",
+      "width": 7,
+      "height": 7
+    },
+    {
+      "id": "midi-2026-12-05",
+      "file": "puzzles/midi-2026-12-05.puz",
+      "type": "midi",
+      "date": "2026-12-05",
+      "title": "NY Times, Saturday, December 5, 2026 SPLIT THE POT",
+      "author": "Hanh Huynh / Ian Livengood",
+      "width": 10,
+      "height": 9
+    },
+    {
+      "id": "2026-12-05",
+      "file": "puzzles/2026-12-05.puz",
+      "type": "daily",
+      "date": "2026-12-05",
+      "title": "NY Times, Saturday, December 5, 2026",
+      "author": "Katie Hoody / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
     {
       "id": "mini-2026-12-04",
       "file": "puzzles/mini-2026-12-04.puz",
