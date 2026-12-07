@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-07T18:20:45Z",
+  "generated_at": "2026-12-07T18:20:57Z",
   "puzzles": [
     {
       "id": "mini-2026-12-07",
@@ -7009,6 +7009,16 @@
       "date": "2001-01-01",
       "title": "NY Times, Monday, January 1, 2001 2001: A SPACE ODYSSEY",
       "author": "Fred Piscop",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "2000-12-14",
+      "file": "puzzles/2000-12-14.puz",
+      "type": "daily",
+      "date": "2000-12-14",
+      "title": "NY Times, Thursday, December 14, 2000",
+      "author": "Peter Gordon / Will Shortz",
       "width": 15,
       "height": 15
     },
