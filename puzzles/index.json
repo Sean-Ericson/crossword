@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-07T18:11:04Z",
+  "generated_at": "2026-12-07T18:20:45Z",
   "puzzles": [
     {
       "id": "mini-2026-12-07",
@@ -5603,6 +5603,16 @@
       "height": 15
     },
     {
+      "id": "bonus-2025-11-01",
+      "file": "puzzles/bonus-2025-11-01.puz",
+      "type": "bonus",
+      "date": "2025-11-01",
+      "title": "NY Times, Saturday, November 1, 2025 YOU SAY YOU WANT A REVOLUTION",
+      "author": "Christina Iverson and Ken Burns / Christina Iverson",
+      "width": 15,
+      "height": 15
+    },
+    {
       "id": "2025-10-04",
       "file": "puzzles/2025-10-04.puz",
       "type": "daily",
@@ -5921,6 +5931,16 @@
       "author": "David J. Kahn / Will Shortz",
       "width": 15,
       "height": 15
+    },
+    {
+      "id": "2016-11-13",
+      "file": "puzzles/2016-11-13.puz",
+      "type": "daily",
+      "date": "2016-11-13",
+      "title": "NY Times, Sunday, November 13, 2016 CLOTHES THAT FIT",
+      "author": "Joel Fagliano / Will Shortz",
+      "width": 21,
+      "height": 21
     },
     {
       "id": "2016-11-12",
