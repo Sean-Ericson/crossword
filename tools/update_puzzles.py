@@ -28,7 +28,6 @@ Existing files are never re-downloaded, so re-running is always cheap.
 """
 import argparse
 import datetime
-import json
 import os
 import re
 import subprocess
@@ -36,30 +35,21 @@ import sys
 import time
 
 from nyt_clues import attach_formatted_clues
+from nyt_lookup import find_puzzle_id, get_puzzle
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 PUZZLES_DIR = os.path.join(SITE, 'puzzles')
 IMAGES_DIR = os.path.join(PUZZLES_DIR, 'images')
 
-# (type name, filename prefix, source)
-# 'calendar' types are listed by the v3 calendar API (publish_type=<name>);
-# midis aren't in that calendar, so they're fetched per-date from the v6
-# date-addressed endpoint instead.
+# (type name, filename prefix). Each date is looked up on its own through
+# NYT's v6 per-date endpoint (see nyt_lookup.py); bonuses are monthly.
 PUZZLE_TYPES = [
-    ('daily', '', 'calendar'),
-    ('mini', 'mini-', 'calendar'),
-    ('midi', 'midi-', 'v6date'),
-    ('bonus', 'bonus-', 'calendar'),
+    ('daily', ''),
+    ('mini', 'mini-'),
+    ('midi', 'midi-'),
+    ('bonus', 'bonus-'),
 ]
-
-CALENDAR_API = (
-    'https://www.nytimes.com/svc/crosswords/v3/puzzles.json'
-    '?publish_type={ptype}&sort_order=asc&sort_by=print_date'
-    '&date_start={start}&date_end={end}'
-)
-
-V6_DATE_API = 'https://www.nytimes.com/svc/crosswords/v6/puzzle/{ptype}/{date}.json'
 
 
 def archived_dates(prefix):
@@ -109,7 +99,7 @@ def main():
     parser.add_argument('--no-git', action='store_true')
     args = parser.parse_args()
 
-    valid_types = [t for t, _, _ in PUZZLE_TYPES]
+    valid_types = [t for t, _ in PUZZLE_TYPES]
     selected = [t.strip() for t in args.types.split(',') if t.strip()]
     unknown = [t for t in selected if t not in valid_types]
     if unknown:
@@ -137,36 +127,31 @@ def main():
 
     cookies = nyt.load_cookies(args.browser)
 
-    def puzzle_ids_from_calendar(ptype, start):
-        calendar = json.loads(
-            nyt.get_url(
-                cookies, CALENDAR_API.format(ptype=ptype, start=start, end=end)
-            )
-        )
-        return [
-            (entry['print_date'], entry['puzzle_id'])
-            for entry in calendar.get('results') or []
-            if entry.get('format_type') == 'Normal'  # skip PDF-only specials
-        ]
-
-    def puzzle_ids_from_v6(ptype, start):
-        """Per-date lookups for types the v3 calendar doesn't list."""
+    def listing_for(ptype, start):
+        """[(print date, NYT puzzle id)] for this type, start through end."""
         out = []
         day = datetime.date.fromisoformat(start)
         last = datetime.date.fromisoformat(end)
+        if ptype == 'bonus':
+            day = day.replace(day=1)
         while day <= last:
             date = day.isoformat()
-            day += datetime.timedelta(days=1)
-            data = json.loads(
-                nyt.get_url(cookies, V6_DATE_API.format(ptype=ptype, date=date))
-            )
-            if data.get('body') and data.get('id'):
-                out.append((date, data['id']))
+            if ptype == 'bonus':  # the 1st of each month
+                day = (day.replace(day=28) + datetime.timedelta(days=4)).replace(day=1)
+            else:
+                day += datetime.timedelta(days=1)
+            try:
+                puzzle_id, print_date = find_puzzle_id(nyt, cookies, ptype, date)
+            except Exception as exc:  # noqa: BLE001 - one bad date shouldn't stop the rest
+                print(f'  {ptype} {date}: lookup failed ({type(exc).__name__}: {exc})'[:200])
+                continue
+            if puzzle_id:
+                out.append((print_date, puzzle_id))
             time.sleep(0.5)
         return out
 
     new_by_type = {}
-    for ptype, prefix, source in PUZZLE_TYPES:
+    for ptype, prefix in PUZZLE_TYPES:
         if ptype not in selected:
             continue
         have = archived_dates(prefix)
@@ -179,15 +164,11 @@ def main():
             continue
 
         print(f'{ptype}: checking {start}..{end}')
-        if source == 'calendar':
-            listing = puzzle_ids_from_calendar(ptype, start)
-        else:
-            listing = puzzle_ids_from_v6(ptype, start)
-        for date, puzzle_id in listing:
+        for date, puzzle_id in listing_for(ptype, start):
             path = os.path.join(PUZZLES_DIR, f'{prefix}{date}.puz')
             if os.path.isfile(path):
                 continue
-            puzzle = nyt.get_puzzle_from_id(cookies, puzzle_id)
+            puzzle = get_puzzle(nyt, cookies, puzzle_id)
             built = nyt.data_to_puz(puzzle)
             attach_formatted_clues(
                 built, puzzle, puzzle_id=f'{prefix}{date}', images_dir=IMAGES_DIR

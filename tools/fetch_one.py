@@ -17,7 +17,6 @@ Usage:
                 (the option for a headless server).
 """
 import argparse
-import calendar
 import json
 import os
 import re
@@ -25,6 +24,7 @@ import subprocess
 import sys
 
 from nyt_clues import attach_formatted_clues
+from nyt_lookup import find_puzzle_id, get_puzzle
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
@@ -35,15 +35,6 @@ IMAGES_DIR = os.path.join(PUZZLES_DIR, 'images')
 TYPED_RE = re.compile(r'^(mini|midi|bonus)-(\d{4}-\d{2}-\d{2})$')
 DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 PREFIX = {'daily': '', 'mini': 'mini-', 'midi': 'midi-', 'bonus': 'bonus-'}
-# midi isn't listed by the v3 calendar; it needs the per-date v6 endpoint
-V6_ONLY = {'midi'}
-
-CALENDAR_API = (
-    'https://www.nytimes.com/svc/crosswords/v3/puzzles.json'
-    '?publish_type={ptype}&sort_order=asc&sort_by=print_date'
-    '&date_start={start}&date_end={end}'
-)
-V6_DATE_API = 'https://www.nytimes.com/svc/crosswords/v6/puzzle/{ptype}/{date}.json'
 
 
 def classify(puzzle_id):
@@ -51,37 +42,6 @@ def classify(puzzle_id):
         return 'daily', puzzle_id
     m = TYPED_RE.match(puzzle_id)
     return (m.group(1), m.group(2)) if m else (None, None)
-
-
-def find_puzzle_id(nyt, cookies, ptype, date):
-    """
-    -> (NYT's internal puzzle id, its actual print date), or (None, None).
-
-    Bonus puzzles are monthly, and the site asks for them as the 1st of the
-    month, so search the whole month rather than that exact day.
-    """
-    if ptype in V6_ONLY:
-        data = json.loads(
-            nyt.get_url(cookies, V6_DATE_API.format(ptype=ptype, date=date))
-        )
-        return (data.get('id'), date) if data.get('body') else (None, None)
-
-    start = end = date
-    if ptype == 'bonus':
-        year, month = int(date[:4]), int(date[5:7])
-        last_day = calendar.monthrange(year, month)[1]
-        start = f'{year:04d}-{month:02d}-01'
-        end = f'{year:04d}-{month:02d}-{last_day:02d}'
-
-    listing = json.loads(
-        nyt.get_url(cookies, CALENDAR_API.format(ptype=ptype, start=start, end=end))
-    )
-    for entry in listing.get('results') or []:
-        if entry.get('format_type') != 'Normal':
-            continue
-        if ptype == 'bonus' or entry.get('print_date') == date:
-            return entry.get('puzzle_id'), entry.get('print_date')
-    return None, None
 
 
 def load_nyt(args):
@@ -113,7 +73,7 @@ def fetch(args):
     if actual_date and actual_date != date:
         path = os.path.join(PUZZLES_DIR, f'{PREFIX[ptype]}{actual_date}.puz')
     saved_id = os.path.splitext(os.path.basename(path))[0]
-    data = nyt.get_puzzle_from_id(cookies, nyt_id)
+    data = get_puzzle(nyt, cookies, nyt_id)
     built = nyt.data_to_puz(data)
     attach_formatted_clues(built, data, puzzle_id=saved_id, images_dir=IMAGES_DIR)
     built.save(path)
