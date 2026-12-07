@@ -25,6 +25,11 @@ Usage:
                    self-hosted one, that picks up its server's nightly
                    downloads. When watching, it runs every --mirror-every
                    seconds (default 600).
+    --new          Also download the last week's daily/mini/midi puzzles
+                   the archive lacks (and tomorrow's after 6 p.m. Eastern),
+                   then commit and push them. When watching this happens
+                   every --new-every seconds (default 1800, 0 = never), so
+                   the archive stays current with no server running.
 
 Needs the `gh` CLI authenticated (it is what talks to the private repo).
 """
@@ -52,9 +57,8 @@ IMAGES_DIR = os.path.join(PUZZLES_DIR, 'images')
 TYPED_RE = re.compile(r'^(mini|midi|bonus)-(\d{4}-\d{2}-\d{2})$')
 DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 PREFIX = {'daily': '', 'mini': 'mini-', 'midi': 'midi-', 'bonus': 'bonus-'}
-# midi isn't listed by the v3 calendar; it needs the per-date v6 endpoint
-V6_ONLY = {'midi'}
 
+# Only used to search a month for a bonus puzzle; see find_puzzle_id.
 CALENDAR_API = (
     'https://www.nytimes.com/svc/crosswords/v3/puzzles.json'
     '?publish_type={ptype}&sort_order=asc&sort_by=print_date'
@@ -277,28 +281,47 @@ def run(cmd, **kwargs):
     return subprocess.run(cmd, cwd=SITE, check=True, **kwargs)
 
 
+def with_retries(fetch, tries=4):
+    """
+    Call fetch() until it stops failing to parse. Since December 2026 some
+    of NYT's servers answer a plain-text "404 page not found" where JSON
+    belongs (nearly always on the v3 calendar, now and then elsewhere), and
+    json.loads chokes on it.
+    """
+    for attempt in range(tries):
+        try:
+            return fetch()
+        except json.JSONDecodeError:
+            if attempt == tries - 1:
+                raise
+            time.sleep(2 * (attempt + 1))
+
+
+def get_json(nyt, cookies, url):
+    return with_retries(lambda: json.loads(nyt.get_url(cookies, url)))
+
+
 def find_puzzle_id(nyt, cookies, ptype, date):
     """
     -> (NYT's internal puzzle id, its actual print date), or (None, None).
 
-    Bonus puzzles are monthly, and the site asks for them as the 1st of the
-    month, so search the whole month rather than that exact day.
+    Asks the v6 per-date endpoint, which answers reliably for every type
+    (a JSON 404 when there's no puzzle that day). Bonus puzzles are monthly
+    and normally dated the 1st; failing that, search the month through the
+    v3 calendar, which mostly 404s now.
     """
-    if ptype in V6_ONLY:
-        data = json.loads(
-            nyt.get_url(cookies, V6_DATE_API.format(ptype=ptype, date=date))
-        )
-        return (data.get('id'), date) if data.get('body') else (None, None)
+    data = get_json(nyt, cookies, V6_DATE_API.format(ptype=ptype, date=date))
+    if data.get('body'):
+        return data.get('id'), data.get('publicationDate') or date
+    if ptype != 'bonus':
+        return None, None
 
-    start = end = date
-    if ptype == 'bonus':
-        year, month = int(date[:4]), int(date[5:7])
-        last_day = calendar.monthrange(year, month)[1]
-        start = f'{year:04d}-{month:02d}-01'
-        end = f'{year:04d}-{month:02d}-{last_day:02d}'
-
-    listing = json.loads(
-        nyt.get_url(cookies, CALENDAR_API.format(ptype=ptype, start=start, end=end))
+    year, month = int(date[:4]), int(date[5:7])
+    last_day = calendar.monthrange(year, month)[1]
+    start = f'{year:04d}-{month:02d}-01'
+    end = f'{year:04d}-{month:02d}-{last_day:02d}'
+    listing = get_json(
+        nyt, cookies, CALENDAR_API.format(ptype=ptype, start=start, end=end)
     )
     for entry in listing.get('results') or []:
         if entry.get('format_type') != 'Normal':
@@ -334,6 +357,16 @@ def main():
     parser.add_argument('--interval', type=float, default=5.0)
     parser.add_argument('--mirror', metavar='DIR')
     parser.add_argument('--mirror-every', type=float, default=600.0)
+    parser.add_argument(
+        '--new-every',
+        type=float,
+        default=1800.0,
+        help='when watching, download new daily/mini/midi puzzles this often '
+        '(seconds; 0 = never)',
+    )
+    parser.add_argument(
+        '--new', action='store_true', help='download new puzzles once, then exit'
+    )
     args = parser.parse_args()
 
     if not args.data_repo:
@@ -347,6 +380,8 @@ def main():
         rc = serve_once(args, quiet=False)
         if args.mirror:
             mirror_once(args)
+        if args.new:
+            print(f'Downloaded {fetch_new(args)} new puzzle(s).')
         return rc
 
     print(
@@ -358,10 +393,25 @@ def main():
             f'Mirroring puzzles from {os.path.abspath(args.mirror)} '
             f'(every {args.mirror_every:g}s).'
         )
+    if args.new_every:
+        print(f'Downloading new puzzles every {args.new_every:g}s.')
     last_heartbeat = 0.0
     last_mirror = 0.0
+    last_new = 0.0
     last_error, repeats = None, 0
     while True:
+        if args.new_every and time.time() - last_new >= args.new_every:
+            last_new = time.time()
+            try:
+                fetch_new(args)
+            except KeyboardInterrupt:
+                raise
+            except Exception as exc:  # noqa: BLE001 - retried next time round
+                print(
+                    f'new-puzzle check failed: {type(exc).__name__}: {exc}'[:200],
+                    file=sys.stderr,
+                    flush=True,
+                )
         if args.mirror and time.time() - last_mirror >= args.mirror_every:
             last_mirror = time.time()
             try:
@@ -476,49 +526,21 @@ def serve_once(args, quiet=False):
         ptype, date = classify(puzzle_id)
         status, message, blob = 'error', None, None
 
+        path = None
         if not ptype:
             message = f'"{puzzle_id}" is not a puzzle id this can fetch.'
         else:
-            path = os.path.join(PUZZLES_DIR, f'{PREFIX[ptype]}{date}.puz')
-            if os.path.isfile(path):
-                status, message = 'done', 'Already in the archive.'
-            else:
-                try:
-                    nyt_id, actual_date = find_puzzle_id(nyt, cookies, ptype, date)
-                    if nyt_id is None:
-                        status = 'missing'
-                        message = (
-                            f'NYT has no {ptype} puzzle for '
-                            + (date[:7] if ptype == 'bonus' else date)
-                            + '.'
-                        )
-                    else:
-                        # A monthly bonus may not fall on the 1st; archive it
-                        # under the date it actually ran.
-                        if actual_date and actual_date != date:
-                            path = os.path.join(
-                                PUZZLES_DIR, f'{PREFIX[ptype]}{actual_date}.puz'
-                            )
-                        data = nyt.get_puzzle_from_id(cookies, nyt_id)
-                        built = nyt.data_to_puz(data)
-                        attach_formatted_clues(
-                            built,
-                            data,
-                            puzzle_id=os.path.splitext(os.path.basename(path))[0],
-                            images_dir=IMAGES_DIR,
-                        )
-                        built.save(path)
-                        downloaded.append(os.path.basename(path))
-                        status = 'done'
-                        print(f'  downloaded {os.path.basename(path)}')
-                        time.sleep(1.0)  # be gentle with the website
-                except Exception as exc:  # noqa: BLE001 - report, don't crash
-                    message = f'{type(exc).__name__}: {exc}'[:200]
-                    print(f'  ERROR {puzzle_id}: {message}', file=sys.stderr)
+            try:
+                status, message, path, new = download(nyt, cookies, ptype, date)
+                if new:
+                    downloaded.append(os.path.basename(path))
+            except Exception as exc:  # noqa: BLE001 - report, don't crash
+                message = f'{type(exc).__name__}: {exc}'[:200]
+                print(f'  ERROR {puzzle_id}: {message}', file=sys.stderr)
             # Hand the bytes back through the request itself so the browser
             # can start playing immediately, instead of waiting ~40s for
             # GitHub Pages to publish the committed copy.
-            if status == 'done' and os.path.isfile(path):
+            if status == 'done' and path and os.path.isfile(path):
                 try:
                     with open(path, 'rb') as f:
                         blob = base64.b64encode(f.read()).decode('ascii')
@@ -555,6 +577,98 @@ def serve_once(args, quiet=False):
                        ('done', 'missing', 'error'))
     print(f'Served {len(outcomes)} request(s): {served}')
     return 0
+
+
+def download(nyt, cookies, ptype, date):
+    """
+    Put one puzzle in the archive.
+    -> (status 'done'/'missing', message, path or None, newly downloaded?)
+    """
+    path = os.path.join(PUZZLES_DIR, f'{PREFIX[ptype]}{date}.puz')
+    if os.path.isfile(path):
+        return 'done', 'Already in the archive.', path, False
+    nyt_id, actual_date = find_puzzle_id(nyt, cookies, ptype, date)
+    if nyt_id is None:
+        when = date[:7] if ptype == 'bonus' else date
+        return 'missing', f'NYT has no {ptype} puzzle for {when}.', None, False
+    # A monthly bonus may not fall on the 1st; archive it under the date it
+    # actually ran.
+    if actual_date and actual_date != date:
+        path = os.path.join(PUZZLES_DIR, f'{PREFIX[ptype]}{actual_date}.puz')
+        if os.path.isfile(path):
+            return 'done', 'Already in the archive.', path, False
+    data = with_retries(lambda: nyt.get_puzzle_from_id(cookies, nyt_id))
+    built = nyt.data_to_puz(data)
+    attach_formatted_clues(
+        built,
+        data,
+        puzzle_id=os.path.splitext(os.path.basename(path))[0],
+        images_dir=IMAGES_DIR,
+    )
+    built.save(path)
+    print(f'  downloaded {os.path.basename(path)}', flush=True)
+    time.sleep(1.0)  # be gentle with the website
+    return 'done', None, path, True
+
+
+def eastern_now():
+    """New York wall-clock time (US DST rules), without needing tzdata."""
+    utc = datetime.datetime.now(datetime.timezone.utc)
+
+    def sunday(month, nth):
+        first = datetime.date(utc.year, month, 1)
+        return first + datetime.timedelta(days=(6 - first.weekday()) % 7 + 7 * (nth - 1))
+
+    utc_at = lambda day, hour: datetime.datetime.combine(  # noqa: E731
+        day, datetime.time(hour), datetime.timezone.utc
+    )
+    # 2 a.m. local: 07:00 UTC on the second Sunday of March, 06:00 UTC on
+    # the first Sunday of November
+    summer = utc_at(sunday(3, 2), 7) <= utc < utc_at(sunday(11, 1), 6)
+    return utc + datetime.timedelta(hours=-4 if summer else -5)
+
+
+NEW_TYPES = ('daily', 'mini', 'midi')
+_NOT_FOUND = set()  # (type, date) of past days NYT had nothing for
+
+
+def fetch_new(args, days_back=7):
+    """
+    Download any recent daily/mini/midi the archive lacks: the last week,
+    and tomorrow's once NYT may have published it (from 6 p.m. Eastern;
+    weekdays it's 10 p.m., and until then it's a cheap JSON 404). This is
+    what keeps the archive current when no server is running the nightly
+    update. -> puzzles downloaded.
+    """
+    now = eastern_now()
+    today = now.date()
+    dates = [today - datetime.timedelta(days=n) for n in range(days_back, -1, -1)]
+    if now.hour >= 18:
+        dates.append(today + datetime.timedelta(days=1))
+    wanted = [
+        (ptype, day.isoformat())
+        for day in dates
+        for ptype in NEW_TYPES
+        if not os.path.isfile(
+            os.path.join(PUZZLES_DIR, f'{PREFIX[ptype]}{day.isoformat()}.puz')
+        )
+        and (ptype, day.isoformat()) not in _NOT_FOUND
+    ]
+    if not wanted:
+        return 0
+
+    nyt, cookies = load_nyt(args)
+    downloaded = []
+    for ptype, date in wanted:
+        status, _, path, new = download(nyt, cookies, ptype, date)
+        if new:
+            downloaded.append(os.path.basename(path))
+        elif status == 'missing' and date < today.isoformat():
+            _NOT_FOUND.add((ptype, date))
+    if downloaded and not args.no_git:
+        label = downloaded[0] if len(downloaded) == 1 else f'{len(downloaded)} puzzles'
+        commit_puzzles(f'New puzzles: {label}')
+    return len(downloaded)
 
 
 def commit_puzzles(message):
