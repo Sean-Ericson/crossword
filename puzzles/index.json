@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-07T18:10:52Z",
+  "generated_at": "2026-12-07T18:11:04Z",
   "puzzles": [
     {
       "id": "mini-2026-12-07",
@@ -5589,6 +5589,16 @@
       "date": "2026-01-01",
       "title": "NY Times, Thursday, January 1, 2026 YOUR TIME STARTS NOW",
       "author": "Rena Cohen / Christina Iverson",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "bonus-2025-12-01",
+      "file": "puzzles/bonus-2025-12-01.puz",
+      "type": "bonus",
+      "date": "2025-12-01",
+      "title": "NY Times, Monday, December 1, 2025 ONCE UPON A TIME ...",
+      "author": "Tracy Bennett / Christina Iverson",
       "width": 15,
       "height": 15
     },
