@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-07T18:10:27Z",
+  "generated_at": "2026-12-07T18:10:52Z",
   "puzzles": [
     {
       "id": "mini-2026-12-07",
@@ -5908,6 +5908,16 @@
       "type": "daily",
       "date": "2016-11-15",
       "title": "NY Times, Tuesday, November 15, 2016",
+      "author": "David J. Kahn / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "2016-11-12",
+      "file": "puzzles/2016-11-12.puz",
+      "type": "daily",
+      "date": "2016-11-12",
+      "title": "NY Times, Saturday, November 12, 2016",
       "author": "David J. Kahn / Will Shortz",
       "width": 15,
       "height": 15
