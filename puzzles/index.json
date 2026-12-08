@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-07T18:20:57Z",
+  "generated_at": "2026-12-08T06:55:32Z",
   "puzzles": [
     {
       "id": "mini-2026-12-07",
@@ -6689,6 +6689,16 @@
       "date": "2005-01-01",
       "title": "NY Times, Saturday, January 1, 2005 \"I HAVE A DREAM\"",
       "author": "Fred Piscop",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "2004-07-21",
+      "file": "puzzles/2004-07-21.puz",
+      "type": "daily",
+      "date": "2004-07-21",
+      "title": "NY Times, Wednesday, July 21, 2004",
+      "author": "Eric Berlin, Janinne Berlin / Will Shortz",
       "width": 15,
       "height": 15
     },
