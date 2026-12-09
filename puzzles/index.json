@@ -1,7 +1,37 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T15:13:27Z",
+  "generated_at": "2026-12-09T14:41:21Z",
   "puzzles": [
+    {
+      "id": "mini-2026-12-09",
+      "file": "puzzles/mini-2026-12-09.puz",
+      "type": "mini",
+      "date": "2026-12-09",
+      "title": "NY Times, Wednesday, December 9, 2026",
+      "author": "Joel Fagliano",
+      "width": 6,
+      "height": 6
+    },
+    {
+      "id": "midi-2026-12-09",
+      "file": "puzzles/midi-2026-12-09.puz",
+      "type": "midi",
+      "date": "2026-12-09",
+      "title": "NY Times, Wednesday, December 9, 2026 SOCIAL ANIMAL",
+      "author": "Ian Livengood",
+      "width": 10,
+      "height": 11
+    },
+    {
+      "id": "2026-12-09",
+      "file": "puzzles/2026-12-09.puz",
+      "type": "daily",
+      "date": "2026-12-09",
+      "title": "NY Times, Wednesday, December 9, 2026",
+      "author": "Steve Robinson / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
     {
       "id": "mini-2026-12-08",
       "file": "puzzles/mini-2026-12-08.puz",
