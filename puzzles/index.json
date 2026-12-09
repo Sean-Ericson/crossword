@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T14:41:21Z",
+  "generated_at": "2026-12-09T23:23:01Z",
   "puzzles": [
     {
       "id": "mini-2026-12-09",
@@ -6429,6 +6429,16 @@
       "date": "2014-01-01",
       "title": "NY Times, Wednesday, January 1, 2014 RING IN THE NEW",
       "author": "Fred Piscop",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "2013-12-04",
+      "file": "puzzles/2013-12-04.puz",
+      "type": "daily",
+      "date": "2013-12-04",
+      "title": "NY Times, Wednesday, December 4, 2013",
+      "author": "Daniel Raymon / Will Shortz",
       "width": 15,
       "height": 15
     },
