@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T17:01:13Z",
+  "generated_at": "2026-12-10T17:01:27Z",
   "puzzles": [
     {
       "id": "mini-2026-12-10",
@@ -6479,6 +6479,16 @@
       "date": "2013-12-22",
       "title": "NY Times, Sunday, December 22, 2013 GOOD ONE!",
       "author": "Elizabeth C. Gorski / Will Shortz",
+      "width": 21,
+      "height": 21
+    },
+    {
+      "id": "2013-12-15",
+      "file": "puzzles/2013-12-15.puz",
+      "type": "daily",
+      "date": "2013-12-15",
+      "title": "NY Times, Sunday, December 15, 2013 A CUT ABOVE THE REST",
+      "author": "Jeff Chen / Will Shortz",
       "width": 21,
       "height": 21
     },
