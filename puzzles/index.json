@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T23:58:36Z",
+  "generated_at": "2026-12-10T00:15:36Z",
   "puzzles": [
     {
       "id": "mini-2026-12-09",
@@ -6429,6 +6429,26 @@
       "date": "2014-01-01",
       "title": "NY Times, Wednesday, January 1, 2014 RING IN THE NEW",
       "author": "Fred Piscop",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "2013-12-25",
+      "file": "puzzles/2013-12-25.puz",
+      "type": "daily",
+      "date": "2013-12-25",
+      "title": "NY Times, Wednesday, December 25, 2013",
+      "author": "Jacob Stulberg / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "2013-12-11",
+      "file": "puzzles/2013-12-11.puz",
+      "type": "daily",
+      "date": "2013-12-11",
+      "title": "NY Times, Wednesday, December 11, 2013",
+      "author": "Steve Savoy / Will Shortz",
       "width": 15,
       "height": 15
     },
