@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T03:12:56Z",
+  "generated_at": "2026-12-10T17:01:13Z",
   "puzzles": [
     {
       "id": "mini-2026-12-10",
@@ -6471,6 +6471,16 @@
       "author": "Jacob Stulberg / Will Shortz",
       "width": 15,
       "height": 15
+    },
+    {
+      "id": "2013-12-22",
+      "file": "puzzles/2013-12-22.puz",
+      "type": "daily",
+      "date": "2013-12-22",
+      "title": "NY Times, Sunday, December 22, 2013 GOOD ONE!",
+      "author": "Elizabeth C. Gorski / Will Shortz",
+      "width": 21,
+      "height": 21
     },
     {
       "id": "2013-12-11",
