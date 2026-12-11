@@ -1,7 +1,37 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T17:01:27Z",
+  "generated_at": "2026-12-11T03:15:53Z",
   "puzzles": [
+    {
+      "id": "mini-2026-12-11",
+      "file": "puzzles/mini-2026-12-11.puz",
+      "type": "mini",
+      "date": "2026-12-11",
+      "title": "NY Times, Friday, December 11, 2026",
+      "author": "Joel Fagliano",
+      "width": 5,
+      "height": 5
+    },
+    {
+      "id": "midi-2026-12-11",
+      "file": "puzzles/midi-2026-12-11.puz",
+      "type": "midi",
+      "date": "2026-12-11",
+      "title": "NY Times, Friday, December 11, 2026 COUNTERFEIT BAGS",
+      "author": "Jeremy Newton / Ian Livengood",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "2026-12-11",
+      "file": "puzzles/2026-12-11.puz",
+      "type": "daily",
+      "date": "2026-12-11",
+      "title": "NY Times, Friday, December 11, 2026",
+      "author": "Blake Slonecker / Will Shortz",
+      "width": 15,
+      "height": 15
+    },
     {
       "id": "mini-2026-12-10",
       "file": "puzzles/mini-2026-12-10.puz",
